@@ -1,7 +1,8 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { DEVIN_KIND, devinConfigSchema, type DevinConfig, type DevinState } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { devinConfigSchema, type DevinConfig, type DevinState } from '../shared.ts';
 import { AUTHORIZE, SIGNED_OUT, exchange } from './devin/magpie.generated.mjs';
 import { withServer } from './devin/routes.ts';
 import { refreshDevinUsage } from './usage.ts';

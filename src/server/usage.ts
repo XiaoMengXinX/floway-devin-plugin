@@ -1,4 +1,5 @@
-import { DEVIN_KIND, devinConfigSchema, devinStateSchema, type DevinObservation, type DevinState, type DevinUsageWindow } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { devinConfigSchema, devinStateSchema, type DevinObservation, type DevinState, type DevinUsageWindow } from '../shared.ts';
 import { _internal, usage, type DevinUsageWindow as MagpieWindow } from './devin/magpie.generated.mjs';
 import { withServer } from './devin/routes.ts';
 import type { Fetcher } from '@floway-dev/http';

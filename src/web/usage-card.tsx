@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 
-import { DEVIN_KIND, type DevinState } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { type DevinState } from '../shared.ts';
 import { devinApi } from './api.ts';
 import { useTranslation } from './translation.ts';
 import { QuotaProgressRow, UpstreamKindIcon, useQuotaDisplay } from '@floway-dev/upstream-web';

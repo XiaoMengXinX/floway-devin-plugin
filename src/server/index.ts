@@ -1,4 +1,5 @@
-import { DEVIN_KIND, devinConfigSchema, devinStateSchema, type DevinConfig, type DevinState } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { devinConfigSchema, devinStateSchema, type DevinConfig, type DevinState } from '../shared.ts';
 import { getDevinModels } from './models.ts';
 import { DEVIN_DEFAULT_OPTIONS } from './options.ts';
 import { createDevinRoutes } from './routes.ts';

@@ -1,5 +1,6 @@
 import type { DevinDashboardRecord } from '../server/index.ts';
-import { DEVIN_KIND, WINDOW_SECONDS } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { WINDOW_SECONDS } from '../shared.ts';
 import { DevinConfigSection } from './config-section.tsx';
 import { METRIC_LABEL_KEYS, resolveMetricDisplays } from './metrics.ts';
 import type { WebPluginContext } from '@floway-dev/plugin-sdk';

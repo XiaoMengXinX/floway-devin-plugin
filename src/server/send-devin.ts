@@ -1,4 +1,5 @@
-import { DEVIN_KIND, devinConfigSchema } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { devinConfigSchema } from '../shared.ts';
 import { compressChatMessage, describeChatMessage } from './devin/chat-message.ts';
 import { _internal } from './devin/magpie.generated.mjs';
 import { bindServer, type DevinFetcher } from './devin/routes.ts';

@@ -1,4 +1,5 @@
-import { DEVIN_KIND, PLUGIN_ID, type DevinConfig } from '../shared.ts';
+import { DEVIN_KIND, PLUGIN_ID } from '../identity.ts';
+import { type DevinConfig } from '../shared.ts';
 import { compressChatMessage } from './devin/chat-message.ts';
 import { _internal, promptSuggestion, type DevinKeep, type DevinPing } from './devin/magpie.generated.mjs';
 import type { DevinFetcher, ServerBinding } from './devin/routes.ts';

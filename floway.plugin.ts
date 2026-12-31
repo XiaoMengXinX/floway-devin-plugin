@@ -1,4 +1,4 @@
-import { DEVIN_KIND, PLUGIN_ID } from './src/shared.ts';
+import { DEVIN_KIND, PLUGIN_ID } from './src/identity.ts';
 import { defineFlowayPlugin } from '@floway-dev/plugin-sdk';
 
 export default defineFlowayPlugin({

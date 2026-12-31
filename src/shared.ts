@@ -1,9 +1,6 @@
 // What the server stores for a Devin account and the dashboard reads.
 import { z } from 'zod';
 
-export const PLUGIN_ID = 'xiaomengxin.devin';
-export const DEVIN_KIND = `${PLUGIN_ID}:devin` as const;
-
 export const devinConfigSchema = z.object({
   apiKey: z.string().min(1),
   cacheKeepalive: z.boolean().default(false),

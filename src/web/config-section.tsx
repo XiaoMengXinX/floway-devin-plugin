@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 
 import type { DevinDashboardRecord } from '../server/index.ts';
-import { DEVIN_KIND, type DevinConfig } from '../shared.ts';
+import { DEVIN_KIND } from '../identity.ts';
+import { type DevinConfig } from '../shared.ts';
 import { devinApi } from './api.ts';
 import { useTranslation } from './translation.ts';
 import { UsageCard } from './usage-card.tsx';
