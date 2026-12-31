@@ -1,0 +1,66 @@
+name: Build Devin plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Install dependencies with the latest Floway SDK
+        run: |
+          pnpm run fetch-sdk
+          pnpm install --ignore-scripts --no-frozen-lockfile
+      - name: Build and validate
+        run: |
+          pnpm run build
+          pnpm run typecheck
+          pnpm run check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: floway-devin-plugin
+          path: dist/xiaomengxin.devin-1.0.0.flwplg
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: release-1.0.0
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: floway-devin-plugin
+      - name: Publish 1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [[ "$GITHUB_SHA" != "$head" ]]; then
+            echo "Skipping superseded commit $GITHUB_SHA"
+            exit 0
+          fi
+          tag=1.0.0
+          asset=xiaomengxin.devin-1.0.0.flwplg
+          notes="Built from $GITHUB_SHA with the latest Floway SDK."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$asset" --clobber
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$tag" -f sha="$GITHUB_SHA" -F force=true
+            gh release edit "$tag" --notes "$notes"
+          else
+            gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "$tag" --notes "$notes"
+          fi

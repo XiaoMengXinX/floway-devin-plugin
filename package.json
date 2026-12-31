@@ -1,0 +1,25 @@
+{
+  "name": "floway-devin-plugin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "fetch-sdk": "node scripts/fetch-sdk.mjs",
+    "port": "node scripts/port-magpie.mjs",
+    "build": "pnpm run port && floway-plugin build --config ./floway.plugin.ts --out ./dist",
+    "check": "floway-plugin check",
+    "typecheck": "tsc --noEmit",
+    "update-sdk": "floway-plugin update-sdk",
+    "upload": "floway-plugin upload",
+    "upload:dry-run": "floway-plugin upload --dry-run"
+  },
+  "devDependencies": {
+    "@floway-dev/plugin-sdk": "file:./.floway/floway-plugin-sdk-2bee5e76-e64f61af.tgz",
+    "@magpie-community/opencode-devin-auth": "0.1.60",
+    "@noble/hashes": "^2.5.1",
+    "acorn": "^8.19.2",
+    "fflate": "^0.8.4",
+    "typescript": "^7.0.2"
+  }
+}
